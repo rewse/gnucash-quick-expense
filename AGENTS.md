@@ -22,7 +22,7 @@ Follow the Google Python Style Guide, including importing modules rather than cl
 
 ## Dependencies and security
 
-A new dependency or version must be at least 96 hours old, maintained, and free of known vulnerabilities. `[tool.uv] exclude-newer = "4 days"` enforces the age for every resolution; keep it. Run `uv lock` with an empty user configuration (`XDG_CONFIG_HOME=$(mktemp -d /tmp/uvcfg.XXXXXX) uv lock`) so user-level settings do not leak into `uv.lock`. Before committing a dependency change, run `osv-scanner --lockfile=uv.lock` and the tests.
+A new dependency or version must be maintained and free of known vulnerabilities. `[tool.uv] exclude-newer = "4 days"` enforces a minimum release age for every resolution; keep it. Run `uv lock` with an empty user configuration (`XDG_CONFIG_HOME=$(mktemp -d /tmp/uvcfg.XXXXXX) uv lock`) so user-level settings do not leak into `uv.lock`. Before committing a dependency change, run `osv-scanner --lockfile=uv.lock` and the tests.
 
 Report vulnerabilities through a GitHub Security Advisory, not a public issue.
 
